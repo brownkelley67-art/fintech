@@ -1,0 +1,78 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum TransactionStatus {
+  PENDING
+  POSTED
+  REVERSED
+}
+
+enum TransactionType {
+  DEBIT
+  CREDIT
+}
+
+enum AccountStatus {
+  ACTIVE
+  RESTRICTED
+  CLOSED
+}
+
+model Account {
+  id           String         @id @default(cuid())
+  ownerId      String
+  name         String
+  currency     String         @default("USD")
+  balance      Decimal        @db.Decimal(12, 2)
+  status       AccountStatus  @default(ACTIVE)
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  transactions Transaction[]
+  entries      LedgerEntry[]
+}
+
+model Transaction {
+  id          String            @id @default(cuid())
+  accountId   String
+  description String
+  category    String
+  amount      Decimal           @db.Decimal(12, 2)
+  type        TransactionType
+  status      TransactionStatus @default(PENDING)
+  idempotencyKey String?        @unique
+  createdAt   DateTime          @default(now())
+  account     Account           @relation(fields: [accountId], references: [id])
+  entries     LedgerEntry[]
+
+  @@index([accountId, createdAt])
+}
+
+model AdminAuditLog {
+  id        String   @id @default(cuid())
+  actorId   String
+  action    String
+  entityId  String
+  details   String?
+  createdAt DateTime @default(now())
+
+  @@index([entityId, createdAt])
+  @@index([actorId, createdAt])
+}
+
+model LedgerEntry {
+  id            String      @id @default(cuid())
+  accountId     String
+  transactionId String
+  amount        Decimal     @db.Decimal(12, 2)
+  createdAt     DateTime    @default(now())
+  account       Account     @relation(fields: [accountId], references: [id])
+  transaction   Transaction @relation(fields: [transactionId], references: [id])
+
+  @@index([accountId, createdAt])
+}

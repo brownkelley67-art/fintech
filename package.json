@@ -1,0 +1,16 @@
+{
+  "name": "morrow",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "build:api": "npm run build --workspace=morrow-api",
+    "build:web": "npm run build --workspace=web",
+    "dev:api": "npm run dev --workspace=morrow-api",
+    "dev:web": "npm run dev --workspace=web",
+    "lint:web": "npm run lint --workspace=web"
+  }
+}
