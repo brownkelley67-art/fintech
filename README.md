@@ -1,6 +1,6 @@
 # Morrow banking operations
 
-Morrow is an administrator-managed customer account and internal-ledger application. Customers can sign in or register from the root route; administrators use `/admin` to create customer records, restrict or reactivate accounts, post internal ledger adjustments, and inspect a persistent audit log.
+Morrow is an administrator-managed customer account and internal-ledger application. The public root route provides an overview of the platform and links to customer sign-in and registration; administrators use `/admin` to create customer records, restrict or reactivate accounts, post internal ledger adjustments, and inspect a persistent audit log.
 
 ## Financial scope
 

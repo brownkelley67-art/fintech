@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Morrow — banking operations",
-  description: "Administrator-managed customer accounts and internal ledger records.",
+  title: "Morrow — Internal ledger operations",
+  description: "Administrator-managed customer identities, internal account records, and ledger activity.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
